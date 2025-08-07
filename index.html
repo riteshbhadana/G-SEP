@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>G-SEP 2025 Members Form</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(270deg, #e66465, #9198e5);
+      background-size: 400% 400%;
+      animation: gradient 10s ease infinite;
+      color: #fff;
+    }
+
+    @keyframes gradient {
+      0% { background-position: 0% 50% }
+      50% { background-position: 100% 50% }
+      100% { background-position: 0% 50% }
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      background: rgba(0, 0, 0, 0.6);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(255,255,255,0.2);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 28px;
+    }
+
+    form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+
+    form input, form select {
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+
+    form button {
+      grid-column: span 2;
+      padding: 12px;
+      font-size: 18px;
+      background-color: #00c9a7;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    form button:hover {
+      background-color: #009f88;
+    }
+
+    .data-display {
+      margin-top: 40px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      color: #000;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #ccc;
+    }
+
+    th {
+      background-color: #00c9a7;
+      color: white;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 16px;
+      opacity: 0.9;
+    }
+
+    @media (max-width: 600px) {
+      form {
+        grid-template-columns: 1fr;
+      }
+
+      form button {
+        grid-column: span 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Welcome to G-SEP 2025 Participants</h2>
+    <form id="memberForm">
+      <input type="text" placeholder="Name" id="name" required />
+      <input type="text" placeholder="Native" id="native" required />
+      <input type="text" placeholder="Current Location" id="location" required />
+      
+      <select id="occupation" required>
+        <option value="">Select Occupation</option>
+        <option value="Professional">Professional</option>
+        <option value="Entrepreneur">Entrepreneur</option>
+        <option value="Student">Student</option>
+      </select>
+
+      <input type="text" placeholder="Designation" id="designation" required />
+      <input type="text" placeholder="Specialization" id="specialization" required />
+      <input type="text" placeholder="Contact Number" id="contact" required />
+
+      <button type="submit">Add Member</button>
+    </form>
+
+    <div class="data-display">
+      <h2>Submitted Members</h2>
+      <table id="memberTable">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Native</th>
+            <th>Location</th>
+            <th>Occupation</th>
+            <th>Designation</th>
+            <th>Specialization</th>
+            <th>Contact</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div class="footer">
+  Managed by <strong>Gurjar First Intellects</strong> | 
+  Made by <strong>Devender Khari</strong> 
+  (<a href="tel:+919971792797">+91 9971792797</a>) |
+  <a href="https://www.linkedin.com/in/devenderkhari/" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a>
+</div>
+
+  </div>
+
+  <script>
+    const form = document.getElementById('memberForm');
+    const tableBody = document.querySelector('#memberTable tbody');
+
+    form.addEventListener('submit', function(event) {
+      event.preventDefault();
+
+      const name = document.getElementById('name').value.trim();
+      const native = document.getElementById('native').value.trim();
+      const location = document.getElementById('location').value.trim();
+      const occupation = document.getElementById('occupation').value;
+      const designation = document.getElementById('designation').value.trim();
+      const specialization = document.getElementById('specialization').value.trim();
+      const contact = document.getElementById('contact').value.trim();
+
+      const row = document.createElement('tr');
+      row.innerHTML = `
+        <td>${name}</td>
+        <td>${native}</td>
+        <td>${location}</td>
+        <td>${occupation}</td>
+        <td>${designation}</td>
+        <td>${specialization}</td>
+        <td>${contact}</td>
+      `;
+
+      tableBody.appendChild(row);
+      form.reset();
+    });
+  </script>
+</body>
+</html>
